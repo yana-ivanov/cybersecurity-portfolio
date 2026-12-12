@@ -216,6 +216,11 @@ window.CYBER_ARTICLES = [
   "type": "lab"
  },
  {
+  "url": "/writing/ai_failure_modes_field_note.html",
+  "title": "Nine Wrong Answers That Sounded Right",
+  "type": "fieldnote"
+ },
+ {
   "url": "/writing/rule_feed_field_note.html",
   "title": "Twenty-Five Rules I Had Never Run",
   "type": "fieldnote"

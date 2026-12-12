@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title -->
+<title>Nine Wrong Answers That Sounded Right | Yana Ivanov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════
+   DESIGN TOKENS — do not edit
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0a0f1a;--ink2:#1e2d45;--ink3:#374151;
+  --red:#c0392b;--red-dim:rgba(192,57,43,0.08);
+  --amber:#b45309;--amber-dim:rgba(180,83,9,0.08);
+  --blue:#1a4fa0;--blue-dim:rgba(26,79,160,0.08);
+  --green:#145a32;--green-dim:rgba(20,90,50,0.08);
+  --rule:#e2e8f0;--bg:#f8fafc;--paper:#ffffff;
+  --mono:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --serif:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --display:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --display-clean:'Manrope','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:18px}
+body{font-family:var(--serif);background:var(--bg);color:var(--ink);line-height:1.7;font-size:18px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── NAV ── */
+.back-nav{background:#0a0f1a;padding:.65rem 3rem;display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:999}
+.back-nav a,.back-nav-link{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:#4a9eff;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;transition:color .2s}
+.back-nav a:hover,.back-nav-link:hover{color:#93c5fd}
+.back-nav a::before,.back-nav-link::before{content:'←';font-size:.75rem}
+
+/* ── MASTHEAD ── */
+.masthead{background:#0a0f1a;color:#fff;padding:3.5rem 0 0;position:relative;overflow:hidden}
+.masthead::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px),
+  repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px);
+  pointer-events:none}
+.mast-inner{max-width:900px;margin:0 auto;padding:0 3rem;position:relative;z-index:1}
+
+/* Kicker with decorative lines — blue theme style */
+.mast-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:#60a5fa;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.mast-label::before,.mast-label::after{content:'';display:inline-block;width:32px;height:1px;background:#60a5fa}
+
+h1.title{font-family:var(--display-clean);font-size:clamp(1.9rem,4vw,2.9rem);font-weight:600;line-height:1.15;margin-bottom:1.5rem;color:#fff}
+h1.title span{color:#60a5fa}
+.mast-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;padding:2rem 0 3rem;border-top:1px solid rgba(255,255,255,.12);margin-top:2rem}
+.meta-item .label{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;color:#94a3b8;text-transform:uppercase;margin-bottom:.3rem}
+.meta-item .value{font-size:.9rem;color:#e2e8f0;font-weight:600;font-family:var(--mono);word-break:break-word}
+
+/* Blue bar — wraps naturally */
+.mast-bar{text-transform:lowercase;background:#1a4fa0;margin-top:0;padding:.8rem 3rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:#fff;display:flex;align-items:center;gap:.75rem;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.mast-bar-dot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#4a9eff;flex-shrink:0;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:900px;margin:0 auto;padding:0 3rem}
+.content{padding:4rem 0}
+.section{margin-bottom:4rem;padding-bottom:4rem;border-bottom:1px solid var(--rule)}
+.section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.section-num{font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:var(--blue);text-transform:uppercase;margin-bottom:.75rem}
+h2{font-family:var(--display);font-size:1.75rem;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:1.5rem;letter-spacing:-.01em}
+h3{font-family:var(--display);font-size:1.2rem;font-weight:700;color:var(--ink2);margin:2rem 0 .75rem}
+p{margin-bottom:1.25rem;color:var(--ink3)}
+p strong{color:var(--ink);font-weight:600}
+p em{font-style:italic;color:var(--ink2)}
+
+/* ── CALLOUTS ── */
+.callout{padding:1.25rem 1.5rem;border-radius:2px;margin:1.75rem 0;border-left:4px solid}
+.callout-blue{background:var(--blue-dim);border-color:var(--blue)}
+.callout-amber{background:var(--amber-dim);border-color:var(--amber)}
+.callout-green{background:var(--green-dim);border-color:var(--green)}
+.callout-red{background:var(--red-dim);border-color:var(--red)}
+.callout p{margin:0;font-size:.92rem;line-height:1.7}
+.callout strong{color:var(--ink)}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+thead tr{background:#0a0f1a;color:#fff}
+th{padding:.75rem 1rem;text-align:left;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+td{padding:.7rem 1rem;border-bottom:1px solid var(--rule);color:var(--ink3);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:rgba(0,0,0,.018)}
+td strong{color:var(--ink);font-weight:600}
+td.blue{color:var(--blue);font-weight:600;font-family:var(--mono);font-size:.82rem}
+td.amber{color:var(--amber);font-weight:600;font-family:var(--mono);font-size:.82rem}
+td.green{color:var(--green);font-weight:600;font-family:var(--mono);font-size:.82rem}
+td.red{color:var(--red);font-weight:600;font-family:var(--mono);font-size:.82rem}
+td.code{font-family:var(--mono);font-size:.8rem;color:var(--blue)}
+
+/* ── STAT CARD (blue theme uses mat-card wrapper) ── */
+.mat-card{background:var(--paper);border:1px solid var(--rule);margin:2rem 0;overflow:hidden}
+.mat-card-title{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);padding:.75rem 1.25rem;border-bottom:1px solid var(--rule);background:#f8fafc}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{padding:1.75rem 1.5rem;border-right:1px solid var(--rule);text-align:center}
+.stat-item:last-child{border-right:none}
+/* Numbers: IBM Plex Serif, clean editorial style */
+.stat-num{font-family:var(--display-clean);font-size:1.4rem;font-weight:700;line-height:1;margin-bottom:.5rem;letter-spacing:-.01em}
+.stat-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;margin-bottom:.35rem;line-height:1.4}
+.stat-sub{font-size:.75rem;color:#94a3b8;line-height:1.5;font-family:var(--serif)}
+.stat-blue .stat-num{color:var(--blue)}
+.stat-amber .stat-num{color:var(--amber)}
+.stat-red .stat-num{color:var(--red)}
+.stat-green .stat-num{color:var(--green)}
+
+/* ── FIGURE (for diagrams, screenshots, code blocks) ── */
+.figure{background:var(--paper);border:1px solid var(--rule);margin:2rem 0;overflow:hidden}
+.figure.figure-dark{background:#0a0f1a;border-color:#1e2d45}
+.figure-title{background:#0a0f1a;color:#fff;padding:.7rem 1.2rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase}
+.figure.figure-dark .figure-title{background:#111827;border-bottom:1px solid #1e2d45}
+.figure-body{padding:1.75rem}
+.figure-caption{padding:.75rem 1.2rem;background:var(--bg);border-top:1px solid var(--rule);font-size:.78rem;color:var(--ink3);font-style:italic}
+.figure.figure-dark .figure-caption{background:#111827;border-top-color:#1e2d45;color:#64748b}
+
+/* ── TIMELINE (horizontal grid — blue theme style) ── */
+.timeline{margin:0;display:grid;gap:0;border:1px solid var(--rule)}
+.tl-item{display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--rule)}
+.tl-item:last-child{border-bottom:none}
+.tl-left{padding:1.5rem 1.25rem;border-right:1px solid var(--rule);background:#f8fafc}
+.tl-date{font-family:var(--mono);font-size:.72rem;color:var(--blue);font-weight:700;margin-bottom:.3rem}
+.tl-tag{font-family:var(--mono);font-size:.6rem;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.tl-right{padding:1.5rem}
+.tl-title{font-family:var(--display);font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;line-height:1.3}
+.tl-body{font-size:.88rem;color:var(--ink3);line-height:1.7;margin:0}
+
+/* ── STEP LIST ── */
+.step-list{margin:1.5rem 0}
+.step-item{display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;margin-bottom:1.25rem;align-items:start}
+.step-num{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.75rem;font-weight:600;flex-shrink:0;margin-top:.15rem}
+.step-content-label{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:.3rem;letter-spacing:.02em}
+.step-content-desc{font-size:.85rem;color:var(--ink3);line-height:1.65}
+
+/* ── CODE BLOCKS (lab logs only) ── */
+.code-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;color:#4a9eff;text-transform:uppercase;margin-bottom:.5rem}
+.code-block{background:#0a0f1a;border-radius:2px;padding:1.25rem 1.5rem;margin:1.5rem 0;overflow-x:auto;border-left:3px solid #1a4fa0}
+.code-block pre{font-family:var(--mono);font-size:.8rem;color:#e2e8f0;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.code-block .prompt{color:#4a9eff}
+.code-block .comment{color:#64748b}
+.code-block .highlight{color:#4ade80}
+.code-block .warning{color:#ef4444}
+.code-block .error{color:#f97316}
+/* shorthand color spans for inline use */
+.co{color:#94a3b8}.hi{color:#4ade80}.wa{color:#ef4444}.ke{color:#fbbf24}.va{color:#4a9eff}
+
+/* ── TERMINAL WINDOW (macOS-style, for script output) ── */
+.terminal{background:#0a0f1a;border-radius:2px;padding:1.25rem 1.5rem;margin:1.5rem 0;overflow-x:auto;border-left:3px solid #1a4fa0}
+.terminal-bar{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-title{font-family:var(--mono);font-size:.6rem;color:#94a3b8;letter-spacing:.1em;text-transform:uppercase;margin-left:.5rem}
+.terminal pre{font-family:var(--mono);font-size:.76rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#e2e8f0}
+/* terminal text color classes */
+.t-red{color:#ef4444;font-weight:bold}
+.t-orange{color:#fb923c;font-weight:bold}
+.t-blue{color:#60a5fa;font-weight:bold}
+.t-green{color:#4ade80}
+.t-dim{color:#94a3b8} /* was #475569 — bumped for legibility */
+.t-bold{color:#e2e8f0;font-weight:bold}
+
+/* ── HOST CARD (dark card for IP/host data) ── */
+.host-card{background:#0a0f1a;border-radius:2px;padding:1.5rem;margin:1.75rem 0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.hf-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:#94a3b8;text-transform:uppercase;margin-bottom:.3rem}
+.hf-value{font-family:var(--mono);font-size:.9rem;color:#4a9eff;font-weight:600}
+.hf-value.red{color:#ef4444}
+.hf-value.green{color:#4ade80}
+.hf-value.amber{color:#fbbf24}
+
+/* ── LAB ENVIRONMENT BOX (lab logs only) ── */
+.env-box{background:var(--paper);border:1px solid var(--rule);padding:1.5rem;margin:1.75rem 0}
+.env-box-title{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;color:var(--blue);text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.env-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.env-item .env-label{font-family:var(--mono);font-size:.62rem;color:#94a3b8;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.env-item .env-value{font-family:var(--mono);font-size:.82rem;color:var(--ink)}
+
+/* ── COMPARE GRID (side-by-side comparison) ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.75rem 0}
+.compare-box{background:var(--paper);border:1px solid var(--rule);padding:1.25rem}
+.compare-box.left{border-top:3px solid var(--blue)}
+.compare-box.right{border-top:3px solid var(--amber)}
+.compare-box.danger{border-top-color:var(--red)}
+.compare-box.safe{border-top-color:var(--green)}
+.compare-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.75rem}
+.compare-box.left .compare-label{color:var(--blue)}
+.compare-box.right .compare-label{color:var(--amber)}
+.compare-box.danger .compare-label{color:var(--red)}
+.compare-box.safe .compare-label{color:var(--green)}
+.compare-box p{font-size:.88rem;color:var(--ink3);margin-bottom:.5rem;line-height:1.6}
+.compare-box p:last-child{margin-bottom:0}
+
+/* ── FUNCTION CARDS GRID (for script/tool documentation) ── */
+.fn-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem 0}
+.fn-card{background:var(--paper);border:1px solid var(--rule);padding:1rem 1.1rem;border-top:2px solid var(--blue)}
+.fn-name{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--blue);margin-bottom:.3rem}
+.fn-desc{font-size:.82rem;color:var(--ink3);line-height:1.55}
+
+/* ── NIST MAPPING BOX (lab logs only) ── */
+.nist-box{background:var(--blue-dim);border:1px solid rgba(26,79,160,.2);padding:1.25rem 1.5rem;margin:1.75rem 0}
+.nist-box-title{font-family:var(--mono);font-size:.68rem;letter-spacing:.15em;color:var(--blue);text-transform:uppercase;margin-bottom:.85rem;font-weight:700}
+.nist-items{display:grid;gap:.85rem}
+.nist-item{display:grid;grid-template-columns:90px 1fr;gap:1rem;align-items:start}
+.nist-control{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--blue);padding-top:.15rem}
+.nist-desc{font-size:.88rem;color:var(--ink3);line-height:1.7}
+.nist-desc strong{color:var(--ink)}
+
+/* ── TOOL EMBED (for pages with interactive tools) ── */
+.tool-embed{background:var(--paper);border:1px solid var(--rule);margin:2rem 0;overflow:hidden}
+.tool-embed-header{background:#0a0f1a;color:#fff;padding:.7rem 1.2rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
+.tool-embed-body{padding:1.75rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ── BIO ── */
+.bio{background:#0a0f1a;color:#fff;padding:3rem;display:grid;
+  grid-template-columns:auto 1fr;gap:2rem;align-items:start}
+.bio-avatar{width:64px;height:64px;border-radius:50%;background:#1a4fa0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.5rem;font-weight:700;color:#fff;flex-shrink:0}
+.bio-name{font-family:var(--display);font-size:1.2rem;font-weight:700;margin-bottom:.25rem}
+.bio-title{font-family:var(--mono);font-size:.7rem;color:#60a5fa;letter-spacing:.1em;margin-bottom:.75rem}
+.bio-text{font-size:.88rem;color:#cbd5e1;line-height:1.7;margin:0}
+
+/* ── FOOTER ── */
+footer{background:#1e2d45;color:#64748b;padding:1.5rem 3rem;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+footer span{color:#94a3b8}
+
+/* ── MOBILE NOTICE ── */
+.mobile-notice{display:none;background:#1e2d45;border-bottom:1px solid rgba(255,255,255,.08);padding:.55rem 1.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:#94a3b8;text-align:center}
+.mobile-notice strong{color:#60a5fa}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE — do not edit
+   ════════════════════════════════════════════════════════════ */
+@media(max-width:1024px){.mobile-notice{display:block}}
+@media(max-width:768px){
+  .wrap,.mast-inner,.back-nav{padding-left:1.75rem;padding-right:1.75rem}
+  .mast-meta{grid-template-columns:1fr 1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat-item{border-bottom:1px solid var(--rule)}
+  .tl-item{grid-template-columns:1fr}
+  .tl-left{border-right:none;border-bottom:1px solid var(--rule);padding:1rem 1.25rem}
+  .env-grid{grid-template-columns:1fr}
+  .nist-item{grid-template-columns:80px 1fr}
+  .compare-grid{grid-template-columns:1fr}
+  .fn-grid{grid-template-columns:1fr}
+  .host-card{grid-template-columns:1fr}
+  h2{font-size:1.55rem}
+  h3{font-size:1.1rem}
+  .bio{grid-template-columns:1fr;padding:2rem 1.75rem}
+  footer{flex-direction:column;text-align:center;padding:1.5rem}
+}
+@media(max-width:680px){
+  .wrap,.mast-inner,.back-nav{padding-left:1.5rem;padding-right:1.5rem}
+  .mast-meta{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat-num{font-size:1.2rem}
+  .mast-bar{padding:.55rem 1.5rem;font-size:.62rem}
+  h1.title{font-size:1.65rem}
+  h2{font-size:1.35rem}
+  .bio{padding:2rem 1.5rem}
+  footer{padding:1.5rem}
+}
+@media(max-width:480px){
+  .wrap,.mast-inner{padding-left:1.1rem;padding-right:1.1rem}
+  .back-nav{padding:.55rem 1.1rem}
+  .mast-bar{padding:.55rem 1.1rem;font-size:.6rem}
+  .mast-meta{grid-template-columns:1fr}
+  h1.title{font-size:1.45rem}
+  h2{font-size:1.2rem}
+  .bio{padding:1.5rem 1.1rem}
+  footer{padding:1.25rem 1.1rem}
+}
+/* ── MODERN PHONES — iPhone 15/16 (390px), iPhone 14 Pro (393px) ── */
+@media(max-width:390px){
+  html{font-size:16px}
+  .wrap,.mast-inner{padding-left:.9rem;padding-right:.9rem}
+  .back-nav{padding:.5rem .9rem}
+  .mast-bar{padding:.5rem .9rem;font-size:.6rem}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat-num{font-size:1.1rem}
+  .stat-label{font-size:.55rem}
+  h1.title{font-size:1.3rem}
+  h2{font-size:1.1rem}
+  h3{font-size:.95rem}
+  .figure-body{padding:.75rem .65rem}
+  .timeline .tl-left{padding:.75rem .9rem}
+  .bio{padding:1.25rem .9rem}
+  .bio-avatar{width:52px;height:52px;font-size:1.2rem}
+  footer{padding:1rem .9rem;font-size:.62rem}
+  .code-block,.terminal{padding:.85rem .9rem;font-size:.7rem}
+  th{padding:.55rem .65rem;font-size:.6rem}
+  td{padding:.5rem .65rem}
+}
+@media(min-width:768px) and (orientation:landscape){
+  .mobile-notice{display:none}
+}
+
+/* ── modern treatment: Manrope, no icons, clean tables (do not edit) ── */
+h1.title{font-weight:800;letter-spacing:-.02em}
+h2{font-weight:800;letter-spacing:-.015em}
+h3{font-weight:700}
+.section-num{font-weight:700}
+.figure,.tool-embed{border-radius:12px}
+.callout{border-radius:8px}
+.finding,.split-panel{border-radius:10px}
+.stat-num-grid,.fig-stat-row{border-radius:12px;overflow:hidden}
+th{white-space:nowrap}
+h1.title,h2,h3,.section-head h2{text-wrap:balance}
+p,li,.callout p,.finding-desc,.chain-desc,.tl-desc,.step-content-desc{text-wrap:pretty}
+/* ===== unified sticky nav (dark — flows into the article masthead) ===== */
+.sitehead{position:sticky;top:0;z-index:60;background:#0a0f1a}
+.topbar{border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar .wrap{max-width:none;display:flex;justify-content:space-between;align-items:center;line-height:1.55;padding:17px 28px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.topbar .name{color:#f1f5f9;font-weight:800;font-size:13px;text-decoration:none}
+.topbar .links{display:flex;gap:22px}
+.topbar .links a{color:#94a3b8;text-decoration:none;font-weight:600}
+.topbar .links a:hover{color:#ffffff;text-decoration:none}
+.tabbar{border-bottom:1px solid rgba(255,255,255,.08)}
+.tabbar .wrap{max-width:none;display:flex;justify-content:space-between;align-items:center;line-height:1.55;gap:20px;padding:0 28px}
+.tabs{display:flex;gap:30px}
+.sitehead .tab{display:inline-block;line-height:1.55;text-decoration:none;border-bottom:2px solid transparent;padding:16px 2px;font-size:15px;font-weight:700;letter-spacing:.01em;color:#94a3b8;background:none}
+.sitehead .tab:hover{color:#ffffff;text-decoration:none}
+.sitehead .tab[aria-selected="true"]{color:#ffffff;border-bottom-color:#38bdf8}
+.ctx{display:flex;align-items:center;font-size:12.5px;color:#94a3b8}
+.cyber-pager{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-top:1px solid #e2e8f0;padding:30px 3rem 48px}
+.cyber-pager a{font-size:15px;font-weight:700;color:#0f172a;text-decoration:none;max-width:46%;line-height:1.35}
+.cyber-pager a:hover{color:#1a4fa0;text-decoration:none}
+.cyber-pager .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cyber-pager .nxt{margin-left:auto;text-align:right}
+.cyber-pager .lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+@media(max-width:700px){.sitehead .ctx{display:none}}
+@media(max-width:600px){.cyber-pager{padding:22px 1.25rem 34px;gap:14px}.cyber-pager a{max-width:48%}.cyber-pager .t{display:none}.cyber-pager .lbl{margin-bottom:0;font-size:13px;letter-spacing:.06em;color:#0f172a}}
+</style>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible.io/js/pa-NXVpsfumVAR2LJELxP_So.js"></script>
+    <script>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
+</head>
+<body>
+<header class="sitehead">
+  <div class="topbar"><div class="wrap">
+    <a class="name" href="/">Yana Ivanov</a>
+    <span class="links">
+      <a href="/resume.html">Resume</a>
+      <a href="https://www.linkedin.com/in/yanaivanov/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/yana-ivanov" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div></div>
+  <div class="tabbar"><div class="wrap">
+    <div class="tabs">
+      <a class="tab" href="/" aria-selected="false">Design</a>
+      <a class="tab" href="/#cyber" aria-selected="false">Cyber Contributions</a>
+      <a class="tab" href="/cyber.html" aria-selected="true">Cyber Research</a>
+    </div>
+    <div class="ctx"></div>
+  </div></div>
+</header>
+
+
+<!-- ══ MOBILE NOTICE ══ -->
+<div class="mobile-notice"><strong>Intentionally desktop-first</strong> — best experienced on a workstation</div>
+
+<!-- ══ NAV ══ -->
+
+
+<!-- ══ MASTHEAD ══ -->
+<div class="masthead">
+  <div class="mast-inner">
+
+    <div class="mast-label">Field Notes &nbsp;·&nbsp; <span style="color:#4a9eff">AI-Assisted Engineering · Verification</span></div>
+
+    <h1 class="title">Nine Wrong Answers<br><span>That Sounded&nbsp;Right</span></h1>
+
+    <div class="mast-meta">
+      <div class="meta-item"><div class="label">Author</div><div class="value">Yana Ivanov</div></div>
+      <div class="meta-item"><div class="label">Published</div><div class="value">December 2026</div></div>
+      <div class="meta-item"><div class="label">Category</div><div class="value">Field Notes · AI-Assisted Engineering</div></div>
+      <div class="meta-item"><div class="label">Data Source</div><div class="value">Own Research · Own Build Logs</div></div>
+      <div class="meta-item"><div class="label">Period</div><div class="value">Twelve Months · One Platform</div></div>
+      <div class="meta-item"><div class="label">Method</div><div class="value">Incident Review · Per Failure</div></div>
+    </div>
+  </div>
+
+  <div class="mast-bar">
+    <div class="mast-bar-dot"></div>
+    9 WRONG ANSWERS · 0 MARKED UNCERTAIN
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     CONTENT
+     ════════════════════════════════════════════════════════════ -->
+<div class="wrap"><div class="content">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <h2>A Year of Building With a Tool I Could Not&nbsp;Check</h2>
+
+  <p>For about a year I have built security tooling with an AI assistant doing most of the writing. A threat intelligence platform that ingests and normalises a dozen public feeds, a set of browser-based analyst utilities, detection rules, and the research that sits behind them. I am a product designer by background. Without the assistant none of it would&nbsp;exist.</p>
+
+  <p>Almost everything written about AI in security falls into one of two shapes. It will replace analysts, or it hallucinates and cannot be trusted. Neither matched what I was living with. The tool was useful constantly, and it was wrong often enough that I had to build habits around&nbsp;it.</p>
+
+  <p>What took me months to notice is that the wrongness has a shape. It is not random. It clusters in one place, and it arrives in a specific disguise. Once I could see the pattern I could catch most of it, and the catching is now a bigger part of my work than the&nbsp;asking.</p>
+
+  <div class="callout callout-blue">
+    <p><strong>What this note is.</strong> Nine specific wrong answers I was given while building, what each one actually was, and the five habits I ended up adopting as a result. Every incident here is one I caught and corrected at the time. I have no way of knowing how many I did&nbsp;not.</p>
+  </div>
+
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <h2>Nine Answers That Were&nbsp;Wrong</h2>
+
+  <p>These are not cherry-picked worst cases. They are the ones where I happened to check, and the checking was usually prompted by something feeling slightly off rather than by any&nbsp;discipline.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>What I Was Told</th>
+          <th>What Was Actually True</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>My ingestion failures were duplicate key errors</td><td class="red">The logs recorded network timeouts and incomplete reads</td></tr>
+        <tr><td>The failures were caused by response size</td><td class="red">A timed request returned 5&nbsp;MB in 1.02 seconds</td></tr>
+        <tr><td>One source had been offline for a week</td><td class="red">The stale cursor was the result of failed runs, not a dead&nbsp;source</td></tr>
+        <tr><td>Six API endpoint names for a public service</td><td class="red">Every one returned the website's HTML</td></tr>
+        <tr><td>That repository's default branch is <span class="code">main</span></td><td class="red">It is <span class="code">master</span>, and the query returned year-old&nbsp;results</td></tr>
+        <tr><td>Hashtags and Tuesday mornings work well on LinkedIn</td><td class="red">Hashtag following was removed; Tuesday is among the weakest&nbsp;days</td></tr>
+        <tr><td>No outlet attributed that breach to a specific state actor</td><td class="red">One major outlet did, twice, in the article I had&nbsp;supplied</td></tr>
+        <tr><td>Four pull request descriptions, written to no template</td><td class="red">The repository has a required template; a maintainer had to say&nbsp;so</td></tr>
+        <tr><td>I have strong Python skills</td><td class="red">I build with assistance and cannot yet write it&nbsp;unaided</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mat-card">
+    <div class="mat-card-title">Author's Own Build Logs · Twelve Months · December 2026</div>
+    <div class="stat-grid">
+      <div class="stat-item stat-blue">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Wrong Answers Caught</div>
+        <div class="stat-sub">Across roughly twelve&nbsp;months</div>
+      </div>
+      <div class="stat-item stat-amber">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Consecutive Diagnoses</div>
+        <div class="stat-sub">Of a single recurring&nbsp;failure</div>
+      </div>
+      <div class="stat-item stat-amber">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Invented Endpoints</div>
+        <div class="stat-sub">Offered in one&nbsp;sitting</div>
+      </div>
+      <div class="stat-item stat-red">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Marked as Uncertain</div>
+        <div class="stat-sub">Every one stated&nbsp;plainly</div>
+      </div>
+    </div>
+  </div>
+
+  <p>The last column of that stat card is the finding. Not one of the nine arrived with a hedge, a caveat, or any signal that it was weaker than the answers around it. They were phrased exactly like the hundreds of answers that were&nbsp;correct.</p>
+
+  <p>The three consecutive diagnoses deserve a sentence of their own. Two services in my ingestion pipeline were failing on a schedule. I was given a cause, I tested it, it was wrong. I was given a second cause, my own timing measurement disproved it within a minute. I was given a third, and the data showed it was wrong too. The actual answer, once we stopped theorising and counted, was transient network failures at roughly three percent, one and a half percent and half a percent of weekly runs, every one of them&nbsp;self-healing.</p>
+
+  <div class="callout callout-red">
+    <p><strong>Three wrong answers in a row cost more than one wrong answer.</strong> Each diagnosis came with a plausible mechanism and a suggested fix. Had I acted on the first one I would have spent a day rewriting deduplication logic for a problem that did not&nbsp;exist.</p>
+  </div>
+
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <h2>It Was Never Wrong About How Things&nbsp;Work</h2>
+
+  <p>Sort the nine by subject and the pattern is immediate. None of them are failures of reasoning or explanation. Every one is a claim about the current state of something in the&nbsp;world.</p>
+
+  <div class="compare-grid">
+    <div class="compare-box left">
+      <div class="compare-label">Reliable</div>
+      <p>How a protocol works. What a detection technique does and why. Why one rule construction is narrower than another. Reading my logs and explaining what a line&nbsp;means.</p>
+      <p>Explaining a concept I did not understand, at the level I needed it, repeatedly and&nbsp;patiently.</p>
+    </div>
+    <div class="compare-box right">
+      <div class="compare-label">Unreliable</div>
+      <p>Which branch a repository uses. What endpoints an API exposes. What a platform's behaviour is this month. Which outlet said&nbsp;what.</p>
+      <p>Anything where the honest answer is "that changed, or I never knew, and I cannot tell the&nbsp;difference."</p>
+    </div>
+  </div>
+
+  <p>The distinction that matters is not technical versus non-technical, and it is not hard versus easy. It is <strong>stable versus current</strong>. Explanations of how things work are stable, and those were dependable. Facts about how things are right now are not, and those were&nbsp;where every failure landed.</p>
+
+  <p>That is a useful line because it is predictable. Before asking anything I can now tell which side of it the answer will fall on, and that determines whether I check before acting or&nbsp;after.</p>
+
+  <h3>The second half of the pattern</h3>
+
+  <p>Knowing which questions are risky would be enough if risky answers looked different. They do not. A fabricated API endpoint is delivered in the same register as a correct explanation of how an API works. There is no tell in the&nbsp;phrasing.</p>
+
+  <p>I had assumed, without ever examining the assumption, that confidence carried information. That a more hesitant answer meant a weaker one. It does not, and nothing in how these systems are built suggests it&nbsp;should.</p>
+
+  <div class="callout callout-amber">
+    <p><strong>Treat tone as carrying no information at all.</strong> This was the single most useful thing I changed. Not scepticism about the tool, which would have cost me the year's work, but ignoring the one cue I was instinctively using to decide what needed&nbsp;checking.</p>
+  </div>
+
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <h2>The Five Habits That Caught the&nbsp;Rest</h2>
+
+  <p>None of these are clever. They are the sort of thing a careful analyst does anyway, which is rather the point: the discipline that makes these tools safe is the discipline the job already&nbsp;required.</p>
+
+  <div class="step-list">
+
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-content-label">Ask for the command, not the answer</div>
+        <div class="step-content-desc">When the question is about current state, the useful output is the query that settles it rather than the claim itself. A grep against the repository beats a statement about what the repository contains. This one change removed most of the&nbsp;category.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-content-label">Demand the measurement</div>
+        <div class="step-content-desc">"This feed is failing because of X" is a hypothesis presented as a conclusion. "Here is the query that counts the failures by error type" is something I can run. The three wrong diagnoses all dissolved the moment anything was actually&nbsp;counted.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-content-label">Check anything going to another human</div>
+        <div class="step-content-desc">A wrong answer I act on alone costs me an afternoon. A wrong answer in a pull request, a review comment or an email costs someone else's time and my credibility with them. Those get verified without&nbsp;exception.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-content-label">Read the source before writing to it</div>
+        <div class="step-content-desc">Four of my pull request descriptions were written without anyone reading the repository's contributing template, mine included. Looking at how the project does a thing, before doing the thing, would have cost two minutes and saved a maintainer having to ask&nbsp;publicly.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-content-label">Correct it about me</div>
+        <div class="step-content-desc">It described my own abilities more generously than the facts supported, and I nearly let it stand because it was flattering. The same failure mode that invents an endpoint will inflate a skill on a résumé, and that one is far more expensive to be caught&nbsp;on.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-green">
+    <p><strong>The habits are cheap and the failure mode is expensive.</strong> Running a command instead of accepting a claim costs seconds. Acting on a confident wrong diagnosis cost me most of a day before I learned to stop&nbsp;doing it.</p>
+  </div>
+
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <h2>The Number I Cannot&nbsp;Know</h2>
+
+  <p>Nine wrong answers over twelve months sounds like a reassuring ratio against the thousands of questions I asked. It is not a ratio at all. It is a count of the times I happened to&nbsp;check.</p>
+
+  <p>There is no way to recover the denominator. A confident wrong answer that nobody verifies does not announce itself, does not fail loudly, and does not get recorded anywhere. It gets built on. The nine are not my error rate, they are my detection&nbsp;rate.</p>
+
+  <p>I have one measured instance of exactly this problem, from a different part of the same year, and it is the reason I take the unknown denominator&nbsp;seriously.</p>
+
+  <h3>Twenty-five rules that passed every reading</h3>
+
+  <p>Over three months I wrote twenty-five email detection rules. I read each one back, satisfied myself the logic held, and submitted several for review by maintainers of a production ruleset. By every standard available to me at the time, they were&nbsp;finished.</p>
+
+  <p>Then I published them as a feed and installed it, which was the first moment anything tried to execute&nbsp;them.</p>
+
+  <div class="mat-card">
+    <div class="mat-card-title">Author's Research · Own Rule Feed · 4,033 Messages · October 2026</div>
+    <div class="stat-grid">
+      <div class="stat-item stat-blue">
+        <div class="stat-num">25</div>
+        <div class="stat-label">Rules Written</div>
+        <div class="stat-sub">Over three&nbsp;months</div>
+      </div>
+      <div class="stat-item stat-red">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Could Not Execute</div>
+        <div class="stat-sub">Twenty-four percent of the&nbsp;set</div>
+      </div>
+      <div class="stat-item stat-amber">
+        <div class="stat-num">26</div>
+        <div class="stat-label">Matches From One Rule</div>
+        <div class="stat-sub">Mostly newsletters I&nbsp;subscribe&nbsp;to</div>
+      </div>
+      <div class="stat-item stat-red">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Attacks Found</div>
+        <div class="stat-sub">Every match was&nbsp;benign</div>
+      </div>
+    </div>
+  </div>
+
+  <p>Six of twenty-five contained functions and field names that do not exist in the language. Not subtly wrong, not too broad: unable to run at all. I had carried them for three months and submitted several for review, and nothing surfaced any of it, because nothing had ever tried to execute&nbsp;them.</p>
+
+  <p>The lesson I took from that note was that proofreading is not testing, and that the two are easy to confuse when you work alone. It applies here without modification. <strong>Reading an answer and finding it plausible is not checking it.</strong> Every one of those six rules looked correct on the page, and so did every one of the nine wrong answers in Section&nbsp;02.</p>
+
+  <div class="callout callout-red">
+    <p><strong>In one domain I could measure the gap, and it was twenty-four percent.</strong> That is the fraction of output that was broken in a way reading could not reveal. I have no equivalent measurement for the answers I was given while building, and I am not going to pretend the number is&nbsp;smaller.</p>
+  </div>
+
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <h2>What This Is Not an Argument&nbsp;For</h2>
+
+  <p>It is not an argument against the tools. I built a working threat intelligence platform, a set of analyst utilities, and a published detection rule feed, from a product design background, in about a year. I could not have done any of it otherwise, and I am not interested in pretending&nbsp;otherwise.</p>
+
+  <p>It is also not an argument that I know what any of this costs an organisation. I built one thing, once, with assistance. There is no version I built without it to compare against, so I cannot tell you whether the verification overhead makes the work slower overall. Anyone claiming to know that from their own project is guessing, and I would rather say so than&nbsp;guess.</p>
+
+  <h3>The part worth being uncomfortable about</h3>
+
+  <p>What I can do is place my experience next to what the industry is currently deciding. The 2026 ISC2 Cybersecurity Workforce Study, published this month, found that twenty-five percent of organisations had cybersecurity layoffs in the past year, and twenty-eight percent expect them in the next twelve months, up from twenty-three percent two years&nbsp;ago.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>2026 ISC2 Cybersecurity Workforce Study</th>
+          <th>Figure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Organisations reporting cybersecurity layoffs in the past year</td><td class="amber">25%</td></tr>
+        <tr><td>Expecting cybersecurity layoffs in the next twelve months</td><td class="amber">28%</td></tr>
+        <tr><td>Of those with layoffs, citing AI adoption as a contributing factor</td><td class="red">52%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>That last figure applies only to the organisations which actually made cuts, not to the whole sample, and the same study records that most respondents do not see AI as a major factor in reducing headcount over the longer term. I am not going to stretch it further than it&nbsp;goes.</p>
+
+  <p>But more than half of the organisations that did cut security staff this year say AI adoption played a part in that decision. Which means the substitution is already happening, in a field where the characteristic failure is a wrong answer that arrives sounding exactly like a right&nbsp;one.</p>
+
+  <p>I am a perfectionist working alone on my own projects with nothing at stake but my own credibility, and I still caught nine. I have no idea how many I missed. The honest question is not whether these tools make mistakes, which everyone already accepts. It is who is doing the checking after the person who used to do the checking has been let&nbsp;go.</p>
+
+  <h3>What the skill actually is</h3>
+
+  <p>What I think this is an argument for is that <strong>the useful skill is not prompting, it is verification</strong>. Getting a plausible answer out of one of these systems takes no skill at all now. Knowing which answers are load-bearing, which are the kind that go wrong, and what command settles the question, is the part that takes judgment, and it is the part that is actually&nbsp;scarce.</p>
+
+  <p>That skill is not new, which is the reassuring part. It is the same instinct that makes someone check a claim against a log rather than against their memory of the log. The tools have not changed what good work looks like. They have made it much faster to produce something that resembles good work without&nbsp;doing it.</p>
+
+  <p>If you are building with these systems and you cannot name the last time one of them was confidently wrong at you, that is not evidence they have been right. It is evidence you have not been&nbsp;checking.</p>
+
+  <p style="font-style:italic;color:#94a3b8;border-top:1px solid var(--rule);padding-top:1.5rem;margin-top:2rem;font-size:.88rem;line-height:1.7">This note draws on the author's own working sessions with an AI assistant between December 2025 and December 2026, across the build of a threat intelligence platform, a set of browser-based analyst tools, and detection rule contributions to two public rulesets. Each of the nine incidents is one the author observed and corrected at the time, and each correction is preserved in the author's own project history, terminal output, or the public record of the relevant repository. The ingestion failure rates quoted were obtained by querying the platform's own run history by error type across a seven-day window. The response timing figure was measured by the author with a single timed request. The branch, endpoint and template errors were each established by running the relevant command or reading the relevant repository file directly. The nine are the incidents the author happened to verify; no claim is made about the total number of errors across the period, which is unknowable by construction, nor about an error rate. The detection rule figures in Section 05 are drawn from the author's own prior testing, conducted in October 2026 against a self-hosted detection platform connected by IMAP to the author's personal mailbox, across 4,033 inbound messages over a rolling thirty-day window, and are documented in full in a separate field note. The workforce figures in Section 06 are from the 2026 ISC2 Cybersecurity Workforce Study, published in December 2026; the 52% figure describes only those respondents whose organisation reported cybersecurity layoffs in the past year, not the full sample, and the same study records that most respondents do not regard AI as a major factor in reducing headcount over the longer term. No causal claim is made here about AI adoption and staffing decisions beyond what those respondents themselves reported. This note describes one person's experience with one assistant over one year of one kind of work, and makes no claim about other tools, other tasks, or other users. This field note represents independent research produced for educational&nbsp;purposes.</p>
+
+</div>
+
+</div></div></div></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     BIO + FOOTER — do not move, must stay outside .wrap
+     ════════════════════════════════════════════════════════════ -->
+<nav class="cyber-pager" id="cyberPager" aria-label="More articles"></nav>
+<script src="/cyber-articles.js"></script>
+<script>
+(function(){
+  var list=window.CYBER_ARTICLES||[];
+  function base(u){return (u.split('#')[0].split('?')[0].replace(/\/+$/,'').split('/').pop())||'';}
+  var here=base(location.pathname),cur=null,i;
+  for(i=0;i<list.length;i++){if(base(list[i].url)===here){cur=list[i];break;}}
+  var el=document.getElementById('cyberPager');
+  if(!cur){if(el)el.remove();return;}
+  var same=list.filter(function(a){return a.type===cur.type;});
+  var si=-1,j;for(j=0;j<same.length;j++){if(base(same[j].url)===here){si=j;break;}}
+  var prev=same[si-1],next=same[si+1],h='';
+  h+=prev?'<a href="'+prev.url+'"><span class="lbl">&larr; Previous</span><span class="t">'+prev.title+'</span></a>':'<span></span>';
+  h+=next?'<a class="nxt" href="'+next.url+'"><span class="lbl">Next &rarr;</span><span class="t">'+next.title+'</span></a>':'<span></span>';
+  el.innerHTML=h;
+})();
+</script>
+
+<footer>
+  <span>Yana Ivanov &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; Based on independent research &nbsp;·&nbsp; For educational use</span>
+</footer>
+
+</body>
+</html>
